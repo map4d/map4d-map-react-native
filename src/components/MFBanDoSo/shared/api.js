@@ -4,7 +4,7 @@
  * builds its own URLs on top of this, so the host and that segment are decided
  * in a single place.
  */
-const DEFAULT_API_HOST = 'https://kong-cdtmc-devtest.mbfs.vn';
+const DEFAULT_API_HOST = 'https://kong-cdtmc-stg.mbfs.vn';
 
 let currentApiHost = DEFAULT_API_HOST;
 

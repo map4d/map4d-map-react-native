@@ -1,3 +1,4 @@
+import {buildApiUrl} from '../../MFBanDoSo/shared/api'
 import {getViewboxFromGeometry} from './AreaFocusGeometryUtils'
 import {IndustrialEconomicType} from './AreaFocusTypes'
 
@@ -10,13 +11,11 @@ const INDUSTRIAL_ECONOMIC_PATH_BY_TYPE = {
   [IndustrialEconomicType.OTHER_ZONE_MODEL]: 'mo-hinh-khu-khac',
 }
 
-const BDS_API_BASE_URL = 'https://cmcdtqg-gateway.dieuhanhso.vn/staging'
-
 class ProvinceArea {
   constructor(id) {
     this.id = id
-    this.name = null
     this.loaded = false
+    this.name = null
     this.geometryData = null
     this.bounds = null
   }
@@ -41,8 +40,8 @@ class ProvinceArea {
 
     const normalizedName = hasValidName ? this.name.trim() : null
     const url = hasValidId
-      ? `${BDS_API_BASE_URL}/bds/api/dmhc/TinhThanh/${this.id}/geometry`
-      : `${BDS_API_BASE_URL}/bds/api/dmhc/TinhThanh/geometry?ten=${encodeURIComponent(normalizedName)}`
+      ? buildApiUrl(`api/dmhc/TinhThanh/${this.id}/geometry`, false)
+      : `${buildApiUrl('api/dmhc/TinhThanh/geometry', false)}?ten=${encodeURIComponent(normalizedName)}`
 
     const response = await fetch(url)
 
@@ -112,7 +111,7 @@ class IndustrialEconomicArea {
       return false
     }
 
-    const url = `${BDS_API_BASE_URL}/bds/api/kcnkkt/${pathSegment}/${this.id}/geometry`
+    const url = buildApiUrl(`api/kcnkkt/${pathSegment}/${this.id}/geometry`, false)
 
     const response = await fetch(url)
 

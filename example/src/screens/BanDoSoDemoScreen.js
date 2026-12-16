@@ -3,7 +3,7 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-configureMFBanDoSo({ apiHost: 'https://kong-cdtmc-devtest.mbfs.vn' });
+configureMFBanDoSo({ apiHost: 'https://kong-cdtmc-stg.mbfs.vn' });
 
 const INITIAL_CAMERA = {
   center: {
