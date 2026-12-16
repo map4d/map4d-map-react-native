@@ -1,3 +1,8 @@
+## 0.2.5
+
+* Use the API host same as MFBanDoSo for focus area
+* Change default API host from 'https://kong-cdtmc-devtest.mbfs.vn' to 'https://kong-cdtmc-stg.mbfs.vn'
+
 ## 0.2.4
 
 * Remove the province focus button
